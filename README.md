@@ -21,8 +21,8 @@ and TF-IDF).
 
 | # | Dataset | Rows (after cleaning) | Classes |
 |---|---------|----------------------|---------|
-| 1 | [Synthetic Emotions (14K Texts, 7 Emotions)](https://www.kaggle.com/datasets/prashanthan24/synthetic-emotions-dataset-14k-texts-7-emotions) | 13,967 | Anger, Sad, Fun, Hate, Happiness, Love, Surprise |
-| 2 | [Emotions in Text](https://www.kaggle.com/datasets/ishantjuyal/emotions-in-text) | 21,456 | happy, sadness, anger, fear, love, surprise |
+| 1 | [Synthetic Emotions (14K Texts, 7 Emotions)](https://www.kaggle.com/datasets/prashanthan24/synthetic-emotions-dataset-14k-texts-7-emotions) | 13,970 | Anger, Sad, Fun, Hate, Happiness, Love, Surprise |
+| 2 | [Emotions in Text](https://www.kaggle.com/datasets/ishantjuyal/emotions-in-text) | 21,459 | happy, sadness, anger, fear, love, surprise |
 
 ## Pipeline
 
@@ -32,23 +32,22 @@ The same steps are applied to both datasets:
 2. **Case folding** — lowercase every token
 3. **Synonym substitution** — expand apostrophe-stripped shorthand (`dont` → `do not`, `im` → `i am`)
 4. **Lemmatization** — spaCy `en_core_web_sm` (chosen over stemming so features stay real words)
-5. **Vectorization** — `CountVectorizer` (Bag of Words) and `TfidfVectorizer` (TF-IDF), both with
-   `stop_words='english'` (stop-word and punctuation removal happen here, fit on the training set only)
+5. **Vectorization** — `CountVectorizer` (Bag of Words) and `TfidfVectorizer` (TF-IDF), default
+   settings, fit on the training set only (the vectorizer also drops punctuation and single characters)
 6. **Classification** — `MultinomialNB`, `LogisticRegression`, `LinearSVC` (all default settings)
 
-Evaluation uses accuracy and a per-class classification report, plus a confusion matrix for the
-best combination of each dataset.
+Evaluation uses accuracy and a confusion matrix for every model.
 
 ## Results (test accuracy)
 
 | Algorithm | Representation | Dataset 1 | Dataset 2 |
 |-----------|----------------|-----------|-----------|
-| Naive Bayes | BoW | 0.9821 | 0.7754 |
-| Naive Bayes | TF-IDF | 0.9817 | 0.6869 |
-| Logistic Regression | BoW | 0.9885 | 0.8674 |
-| Logistic Regression | TF-IDF | 0.9878 | 0.8472 |
-| Support Vector Machine | BoW | 0.9878 | 0.8649 |
-| **Support Vector Machine** | **TF-IDF** | **0.9896** | **0.8777** |
+| Naive Bayes | BoW | 0.9860 | 0.7549 |
+| Naive Bayes | TF-IDF | 0.9853 | 0.6330 |
+| Logistic Regression | BoW | 0.9911 | 0.8756 |
+| Logistic Regression | TF-IDF | 0.9903 | 0.8516 |
+| Support Vector Machine | BoW | 0.9893 | 0.8730 |
+| **Support Vector Machine** | **TF-IDF** | **0.9914** | **0.8814** |
 
 Best combination on **both** datasets: **Support Vector Machine + TF-IDF**.
 
